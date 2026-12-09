@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Amigo Invisible Live 🎄</title>
+
+  <!--
+    Content-Security-Policy (defensa en profundidad contra XSS).
+    Sin 'unsafe-eval' ni 'unsafe-inline': todo el CSS y JS es local.
+    - file: permite probar con doble clic (file://) además de en HTTPS.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' file: https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com; img-src 'self' file: data:; connect-src 'self' file: https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self' file:; manifest-src 'self' file:; base-uri 'self'; form-action 'none'; object-src 'none'" />
+
+  <!-- PWA: manifest e iconos para instalar en el móvil -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Amigo Invisible" />
+
+  <!-- Fuente navideña decorativa para títulos (opcional, con respaldo del sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos propios completos (sin Tailwind ni dependencias externas) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Fondo decorativo festivo (solo estético, no interactivo) -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="snow-glow snow-glow--red"></div>
+    <div class="snow-glow snow-glow--emerald"></div>
+    <div class="snow-glow snow-glow--amber"></div>
+  </div>
+
+  <!-- Contenedor principal: mobile-first, centrado vertical en escritorio -->
+  <main class="app-main">
+
+    <!-- ============================================================= -->
+    <!-- PANTALLA 0 · BIENVENIDA E INSTRUCCIONES                       -->
+    <!-- ============================================================= -->
+    <section id="screen-welcome" class="screen flex" data-screen="welcome">
+      <!-- Cabecera festiva -->
+      <header class="screen-header">
+        <p class="hero-emoji--welcome animate-bounce-slow" aria-hidden="true">🎅</p>
+        <h1 class="font-christmas title-xl">¡Bienvenido/a!</h1>
+        <p class="subtitle">
+          Cómo jugar al Amigo Invisible en 4 pasos sencillos 👇
+        </p>
+      </header>
+
+      <!-- Lista de instrucciones -->
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <p class="step-text">
+            <span class="highlight-amber">Escribe los nombres</span> separados por comas
+            (mínimo 3) y pulsa <span class="highlight-red">Iniciar Sorteo</span>.
+          </p>
+        </li>
+
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <p class="step-text">
+            Pasa el móvil: cada persona elige <span class="highlight-amber">su nombre</span>
+            y pulsa <span class="highlight-emerald">Ver mi Amigo Invisible</span>.
+          </p>
+        </li>
+
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <p class="step-text">
+            <span class="highlight-amber">Toca el nombre desenfocado</span> para descubrir
+            a quién te toca regalar… ¡en secreto!
+          </p>
+        </li>
+
+        <li class="step-item">
+          <span class="step-badge" aria-hidden="true">4</span>
+          <p class="step-text">
+            Pulsa <span class="highlight-red">Borrar y pasar al siguiente</span>
+            para que nadie pueda verlo después.
+          </p>
+        </li>
+      </ol>
+
+      <!-- Nota de privacidad -->
+      <p class="privacy-note">
+        🔒 Nadie puede regalarse a sí mismo. Todo se calcula en este móvil y los datos se borran al terminar.
+      </p>
+
+      <!-- Botón para empezar -->
+      <button id="welcome-btn" type="button" class="btn btn--emerald">
+        <span aria-hidden="true">🎄</span>
+        <span>Entendido, ¡empezar!</span>
+      </button>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PANTALLA 1 · CONFIGURACIÓN (Setup)                            -->
+    <!-- ============================================================= -->
+    <section id="screen-setup" class="screen hidden" data-screen="setup">
+      <!-- Cabecera festiva -->
+      <header class="screen-header">
+        <p class="hero-emoji" aria-hidden="true">🎄</p>
+        <h1 class="font-christmas title-xl">Amigo Invisible Live</h1>
+        <p class="subtitle">
+          El sorteo secreto que pasa de mano en mano 🤫
+        </p>
+      </header>
+
+      <!-- Tarjeta con el formulario -->
+      <div class="card">
+        <label for="participants" class="field-label">
+          Escribe los nombres separados por comas o en líneas distintas
+        </label>
+        <textarea
+          id="participants"
+          class="field-control field-textarea"
+          placeholder="Ejemplo: Juan, María, Carlos, Lucía, Pedro"
+          autocomplete="off"
+          spellcheck="false"
+        ></textarea>
+
+        <p class="field-hint">Mínimo 3 participantes para poder sortear.</p>
+
+        <!-- Normas del juego (opcional) -->
+        <label for="rules" class="field-label field-label--rules">
+          <span aria-hidden="true">📜</span>
+          <span>Normas del juego <span class="field-optional">(opcional)</span></span>
+        </label>
+        <textarea
+          id="rules"
+          class="field-control field-textarea field-textarea--rules"
+          placeholder="Ej: Presupuesto máximo 15 €, regalo hecho a mano, sin envoltorio…"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="280"
+        ></textarea>
+        <p class="field-hint">Se mostrarán a todos antes de revelar su amigo.</p>
+
+        <!-- Mensaje de error dinámico -->
+        <p
+          id="setup-error"
+          class="error-box hidden"
+          role="alert"
+          aria-live="assertive"
+        ></p>
+
+        <!-- Botón de inicio -->
+        <button id="start-btn" type="button" class="btn btn--red btn--spaced">
+          <span aria-hidden="true">🎁</span>
+          <span>Iniciar Sorteo</span>
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        🔒 Todo ocurre en tu navegador. No se guarda nada en internet.
+      </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PANTALLA 2 · SELECCIÓN DE TURNO                              -->
+    <!-- ============================================================= -->
+    <section id="screen-select" class="screen screen--select hidden" data-screen="select">
+      <!-- Flecha para volver a la configuración inicial -->
+      <button
+        id="back-btn"
+        type="button"
+        aria-label="Volver a la pantalla inicial"
+        class="back-btn"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+             class="back-btn__icon" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <header class="screen-header">
+        <p class="hero-emoji" aria-hidden="true">🌟</p>
+        <h2 class="font-christmas title-lg">¿Quién eres?</h2>
+        <p class="subtitle">
+          Pasa el móvil. Elige tu nombre para ver tu regalo secreto.
+        </p>
+      </header>
+
+      <!-- Confirmación al volver atrás si el sorteo ya ha empezado -->
+      <div
+        id="back-confirm"
+        class="confirm-card hidden"
+        role="alertdialog"
+        aria-live="assertive"
+      >
+        <p id="back-confirm-text" class="confirm-card__text"></p>
+        <div class="confirm-card__actions">
+          <button
+            id="back-confirm-cancel"
+            type="button"
+            class="btn btn--secondary btn--compact"
+          >
+            Seguir sorteo
+          </button>
+          <button
+            id="back-confirm-ok"
+            type="button"
+            class="btn btn--red btn--compact"
+          >
+            Sí, cancelar
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="turn-select" class="field-label">
+          Selecciona tu nombre
+        </label>
+        <select id="turn-select" class="field-control field-select">
+          <!-- Opciones generadas dinámicamente por app.js -->
+        </select>
+
+        <button id="reveal-btn" type="button" class="btn btn--emerald btn--spaced">
+          <span aria-hidden="true">👁️</span>
+          <span>Ver mi Amigo Invisible</span>
+        </button>
+      </div>
+
+      <!-- Recordatorio de normas (solo si se han definido) -->
+      <div id="rules-card" class="rules-card hidden">
+        <span class="rules-card__icon" aria-hidden="true">📜</span>
+        <div class="rules-card__body">
+          <p class="rules-card__title">Normas del juego</p>
+          <p id="rules-display" class="rules-card__text"></p>
+        </div>
+      </div>
+
+      <!-- Progreso del sorteo -->
+      <p id="progress-text" class="progress-text"></p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PANTALLA 3 · REVELACIÓN PRIVADA                              -->
+    <!-- ============================================================= -->
+    <section id="screen-reveal" class="screen hidden" data-screen="reveal">
+      <header class="screen-header">
+        <p class="turn-eyebrow">
+          Turno de <span id="current-person-name" class="turn-eyebrow__name"></span>
+        </p>
+        <h2 class="font-christmas title-lg">Te ha tocado regalar a:</h2>
+      </header>
+
+      <!-- Nombre desenfocado: se revela al tocar -->
+      <button
+        id="blurred-name"
+        type="button"
+        class="blurred-name"
+        aria-label="Toca para revelar el nombre de tu amigo invisible"
+      >
+        <span id="friend-name" class="name-text">••••••••</span>
+        <span id="tap-hint" class="tap-hint">👆 Toca para revelar</span>
+      </button>
+
+      <!-- Botón de borrado y paso al siguiente (deshabilitado hasta revelar) -->
+      <button
+        id="delete-btn"
+        type="button"
+        disabled
+        class="btn btn--red btn--red-lg"
+      >
+        <span aria-hidden="true">🧹</span>
+        <span>Borrar y pasar al siguiente</span>
+      </button>
+
+      <!-- Marcha atrás si se eligió el nombre equivocado (solo antes de revelar) -->
+      <button id="cancel-reveal-btn" type="button" class="btn btn--secondary">
+        <span aria-hidden="true">↩️</span>
+        <span>Me equivoqué de nombre, volver</span>
+      </button>
+
+      <p class="privacy-note">
+        Al borrar, este nombre desaparece para siempre del dispositivo.
+      </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- PANTALLA 4 · FIN DEL SORTEO                                  -->
+    <!-- ============================================================= -->
+    <section id="screen-end" class="screen screen--end hidden" data-screen="end">
+      <p class="hero-emoji--end animate-bounce-slow" aria-hidden="true">🎄✨🎁</p>
+      <h2 class="font-christmas title-xl">¡Sorteo completado!</h2>
+
+      <!-- Tarjeta con el mensaje navideño -->
+      <div class="end-card">
+        <p class="font-christmas end-card__wish">
+          Que esta Navidad la ilusión, la amistad y los buenos deseos
+          llenen vuestros corazones.
+        </p>
+        <p class="end-card__note">
+          🎅 Todos habéis visto ya a vuestro Amigo Invisible y los emparejamientos se han borrado
+          de la sesión de este móvil.
+        </p>
+      </div>
+
+      <p class="end-greeting">
+        <span aria-hidden="true">🔔</span>
+        <span>¡Feliz Navidad y felices regalos! 🎁</span>
+      </p>
+
+      <button id="restart-btn" type="button" class="btn btn--restart">
+        <span aria-hidden="true">🔄</span>
+        <span>Hacer otro sorteo</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Pie de página · crédito de la idea (estilo navideño) -->
+  <footer class="app-footer">
+    <div class="footer-pill">
+      <span class="footer-pill__star--amber" aria-hidden="true">✦</span>
+      <span>
+        Idea pensada por
+        <span class="font-christmas footer-pill__author">Tamara Morillo</span>
+      </span>
+      <span class="footer-pill__star--emerald" aria-hidden="true">✦</span>
+    </div>
+  </footer>
+
+  <!-- Lógica de la aplicación -->
+  <script src="app.js"></script>
+</body>
+</html>

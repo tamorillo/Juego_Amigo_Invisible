@@ -1,0 +1,883 @@
+/* ============================================================= */
+/* Amigo Invisible Live · styles.css                            */
+/* Estilos propios completos (sin Tailwind ni dependencias CDN) */
+/* ============================================================= */
+
+/* ------------------------------------------------------------- */
+/* 0. Reset base y variables                                     */
+/* ------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --slate-400: #94a3b8;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+
+  --red-600: #dc2626;
+  --red-500: #ef4444;
+  --red-300: #fca5a5;
+
+  --emerald-600: #059669;
+  --emerald-500: #10b981;
+  --emerald-400: #34d399;
+  --emerald-300: #6ee7b7;
+
+  --amber-500: #f59e0b;
+  --amber-400: #fbbf24;
+  --amber-300: #fcd34d;
+  --amber-200: #fde68a;
+}
+
+body,
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------- */
+/* 1. Tipografía y cuerpo                                        */
+/* ------------------------------------------------------------- */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--slate-900);
+  color: var(--slate-100);
+  font-family: "Nunito", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Evita el "flash" azul al tocar en móviles */
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.3);
+}
+
+.font-christmas {
+  font-family: "Mountains of Christmas", "Nunito", cursive;
+  letter-spacing: 0.5px;
+}
+
+/* ------------------------------------------------------------- */
+/* 2. Fondo decorativo festivo                                   */
+/* ------------------------------------------------------------- */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-glow {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 9999px;
+  filter: blur(64px);
+  animation: glowFloat 9s ease-in-out infinite;
+}
+
+.snow-glow--red {
+  top: -8rem;
+  left: -6rem;
+  background-color: rgba(185, 28, 28, 0.2);
+}
+
+.snow-glow--emerald {
+  top: 33.333%;
+  right: -8rem;
+  background-color: rgba(5, 150, 105, 0.2);
+  animation-delay: 2s;
+}
+
+.snow-glow--amber {
+  bottom: -10rem;
+  left: 25%;
+  background-color: rgba(245, 158, 11, 0.1);
+  animation-delay: 4s;
+}
+
+@keyframes glowFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-18px) scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------- */
+/* 3. Estructura principal y transiciones entre pantallas        */
+/* ------------------------------------------------------------- */
+.app-main {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 28rem;
+  padding: 2rem 1.25rem 5rem;
+}
+
+.screen {
+  flex-direction: column;
+  gap: 1.5rem;
+  /* Se anima al hacerse visible (ver app.js que añade .screen--enter) */
+  will-change: opacity, transform;
+}
+
+.screen--select {
+  position: relative;
+}
+
+.screen--end {
+  align-items: center;
+  text-align: center;
+}
+
+/* Clase que app.js aplica al mostrar una pantalla */
+.screen--enter {
+  animation: screenFadeIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ------------------------------------------------------------- */
+/* 4. Cabeceras y tipografía de pantallas                        */
+/* ------------------------------------------------------------- */
+.screen-header {
+  text-align: center;
+}
+
+.hero-emoji {
+  margin-bottom: 0.5rem;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.hero-emoji--welcome {
+  margin-bottom: 0.5rem;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.hero-emoji--end {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+
+.title-xl {
+  font-size: 2.25rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--amber-300);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+.title-lg {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+  color: var(--amber-300);
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--slate-400);
+}
+
+.turn-eyebrow {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--emerald-400);
+}
+
+.turn-eyebrow__name {
+  color: var(--amber-300);
+}
+
+.privacy-note {
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--slate-500);
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--slate-400);
+}
+
+/* ------------------------------------------------------------- */
+/* 5. Pantalla 0 · Lista de instrucciones                        */
+/* ------------------------------------------------------------- */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  background-color: rgba(30, 41, 59, 0.6);
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.step-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--red-600);
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.step-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--slate-200);
+}
+
+.highlight-amber {
+  font-weight: 700;
+  color: var(--amber-200);
+}
+
+.highlight-red {
+  font-weight: 600;
+  color: var(--red-300);
+}
+
+.highlight-emerald {
+  font-weight: 600;
+  color: var(--emerald-300);
+}
+
+/* ------------------------------------------------------------- */
+/* 6. Tarjetas y formularios                                     */
+/* ------------------------------------------------------------- */
+.card {
+  border-radius: 1rem;
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  background-color: rgba(30, 41, 59, 0.6);
+  padding: 1.25rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--slate-200);
+}
+
+.field-label--rules {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+}
+
+.field-optional {
+  font-weight: 400;
+  color: var(--slate-500);
+}
+
+.field-control {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--slate-600);
+  background-color: rgba(15, 23, 42, 0.8);
+  color: var(--slate-100);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-control::placeholder {
+  color: var(--slate-500);
+}
+
+.field-textarea {
+  height: 8rem;
+  resize: none;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.field-textarea:focus {
+  border-color: var(--emerald-500);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+}
+
+.field-textarea--rules {
+  margin-top: 0.5rem;
+  height: 5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+}
+
+.field-textarea--rules:focus {
+  border-color: var(--amber-500);
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.4);
+}
+
+.field-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 1rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.field-select:focus {
+  border-color: var(--emerald-500);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+}
+
+.field-hint {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--slate-500);
+}
+
+.error-box {
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  background-color: rgba(239, 68, 68, 0.1);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--red-300);
+}
+
+/* ------------------------------------------------------------- */
+/* 7. Botones                                                    */
+/* ------------------------------------------------------------- */
+.btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  font-weight: 800;
+  text-align: center;
+  transition: background-color 150ms ease, transform 150ms ease, opacity 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:focus {
+  outline: none;
+}
+
+.btn--spaced {
+  margin-top: 1.25rem;
+}
+
+.btn--emerald {
+  background-color: var(--emerald-600);
+  padding: 1rem 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(6, 78, 59, 0.4), 0 4px 6px -4px rgba(6, 78, 59, 0.4);
+}
+
+.btn--emerald:hover {
+  background-color: var(--emerald-500);
+}
+
+.btn--emerald:focus-visible {
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4);
+}
+
+.btn--red {
+  background-color: var(--red-600);
+  padding: 1rem 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: #ffffff;
+  box-shadow: 0 10px 15px -3px rgba(127, 29, 29, 0.4), 0 4px 6px -4px rgba(127, 29, 29, 0.4);
+}
+
+.btn--red:hover:not(:disabled) {
+  background-color: var(--red-500);
+}
+
+.btn--red:focus-visible {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.4);
+}
+
+.btn--red-lg {
+  padding: 1.25rem 1.5rem;
+}
+
+.btn--red:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn--secondary {
+  border: 1px solid var(--slate-600);
+  background-color: rgba(30, 41, 59, 0.8);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: var(--slate-200);
+}
+
+.btn--secondary:hover {
+  background-color: var(--slate-700);
+}
+
+.btn--secondary:focus-visible {
+  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.4);
+}
+
+.btn--restart {
+  margin-top: 0.25rem;
+  border: 1px solid var(--slate-600);
+  background-color: var(--slate-800);
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: var(--slate-200);
+}
+
+.btn--restart:hover {
+  background-color: var(--slate-700);
+}
+
+.btn--restart:focus-visible {
+  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.4);
+}
+
+.btn--compact {
+  flex: 1;
+  width: auto;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+
+/* Flecha flotante para volver a la configuración */
+.back-btn {
+  position: absolute;
+  top: -0.5rem;
+  left: 0;
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid var(--slate-700);
+  background-color: rgba(30, 41, 59, 0.8);
+  color: var(--slate-300);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.back-btn:hover {
+  background-color: var(--slate-700);
+  color: #ffffff;
+}
+
+.back-btn:active {
+  transform: scale(0.95);
+}
+
+.back-btn:focus {
+  outline: none;
+}
+
+.back-btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.4);
+}
+
+.back-btn__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ------------------------------------------------------------- */
+/* 8. Confirmación de vuelta atrás y tarjeta de normas           */
+/* ------------------------------------------------------------- */
+.confirm-card {
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  background-color: rgba(69, 26, 3, 0.7);
+  padding: 1rem;
+  text-align: left;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.confirm-card__text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  color: var(--amber-200);
+}
+
+.confirm-card__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.rules-card {
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  background-color: rgba(245, 158, 11, 0.1);
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.rules-card__icon {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.rules-card__body {
+  text-align: left;
+}
+
+.rules-card__title {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--amber-300);
+}
+
+.rules-card__text {
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--slate-200);
+}
+
+/* ------------------------------------------------------------- */
+/* 9. Nombre desenfocado (privacidad)                            */
+/* ------------------------------------------------------------- */
+.blurred-name {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  min-height: 120px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  border: 2px solid rgba(251, 191, 36, 0.6);
+  background: linear-gradient(
+    to bottom right,
+    rgba(127, 29, 29, 0.4),
+    rgba(6, 78, 59, 0.4)
+  );
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+/* Estado inicial: texto ilegible */
+.name-text {
+  user-select: none;
+  -webkit-user-select: none;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  color: #ffffff;
+  word-break: break-word;
+  filter: blur(12px);
+  opacity: 0.65;
+  transform: scale(1.05);
+  transition: filter 600ms ease, opacity 600ms ease, transform 600ms ease;
+}
+
+/* Cuando se revela, el blur desaparece suavemente */
+.blurred-name.is-revealed .name-text {
+  filter: blur(0);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Mientras está oculto, un latido sutil invita a tocar */
+.blurred-name:not(.is-revealed) {
+  animation: pulseBorder 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.15);
+  }
+}
+
+.tap-hint {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: rgba(253, 230, 138, 0.8);
+}
+
+/* La pista "Toca para revelar" se desvanece al revelar */
+.blurred-name.is-revealed .tap-hint {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+/* ------------------------------------------------------------- */
+/* 10. Pantalla 4 · Fin del sorteo                               */
+/* ------------------------------------------------------------- */
+.end-card {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  background: linear-gradient(
+    to bottom right,
+    rgba(127, 29, 29, 0.3),
+    rgba(6, 78, 59, 0.3)
+  );
+  padding: 1.25rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.end-card__wish {
+  font-size: 1.5rem;
+  line-height: 1.625;
+  color: var(--amber-200);
+}
+
+.end-card__note {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--slate-300);
+}
+
+.end-greeting {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--slate-400);
+}
+
+/* ------------------------------------------------------------- */
+/* 11. Pie de página                                             */
+/* ------------------------------------------------------------- */
+.app-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 0.75rem;
+  pointer-events: none;
+}
+
+.footer-pill {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background-color: rgba(15, 23, 42, 0.7);
+  padding: 0.375rem 1rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--slate-400);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.footer-pill__star--amber {
+  color: var(--amber-300);
+}
+
+.footer-pill__star--emerald {
+  color: var(--emerald-400);
+}
+
+.footer-pill__author {
+  font-size: 1rem;
+  color: var(--amber-300);
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------- */
+/* 12. Animaciones, accesibilidad y utilidades de estado         */
+/* ------------------------------------------------------------- */
+.animate-bounce-slow {
+  animation: bounceSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes bounceSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .screen--enter,
+  .snow-glow,
+  .blurred-name,
+  .animate-bounce-slow {
+    animation: none !important;
+  }
+  .name-text {
+    transition: none;
+  }
+}
+
+/* Scrollbar discreta en modo oscuro */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--slate-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--slate-700);
+  border-radius: 9999px;
+}
+
+/* Evita zoom accidental en iOS al enfocar campos (>=16px) */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Clases de visibilidad controladas desde app.js */
+.flex {
+  display: flex;
+}
+
+.hidden {
+  display: none !important;
+}
